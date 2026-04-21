@@ -285,9 +285,9 @@
    计费模式:按需计费
    
    基础配置:
-   - CPU架构: 鲲鹏通用计算型
-   - 规格: kc1.large.2（2 vCPUs | 4 GB）
-   - 镜像: CentOS7.6 64bit
+   - CPU架构: x86计算型
+   - 规格: s6.large.2（2 vCPUs | 4 GB）
+   - 镜像: Ubuntu 22.04 64bit
    
    网络配置:
    - 虚拟私有云: traffic-vpc
@@ -577,8 +577,11 @@ mysql -h <RDS内网IP> -u root -p < database/rds_init.sql
 **在ECS上执行:**
 
 ```bash
-# 安装Python3（如果没有）
-yum install python3 -y
+# 更新系统包
+apt update
+
+# 安装Python3和pip
+apt install python3 python3-pip -y
 
 # 安装pip依赖
 pip3 install huaweicloudsdkdis
@@ -1054,10 +1057,24 @@ modelarts:
 # 检查Docker是否已安装
 docker --version
 
-# 如未安装，执行以下命令
-yum install -y yum-utils
-yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-yum install -y docker-ce docker-ce-cli containerd.io
+# 如未安装，执行以下命令(Ubuntu)
+apt update
+apt install -y ca-certificates curl gnupg
+
+# 添加Docker官方GPG密钥
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+chmod a+r /etc/apt/keyrings/docker.gpg
+
+# 添加Docker软件源
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# 安装Docker
+apt update
+apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # 启动Docker
 systemctl start docker
@@ -1135,7 +1152,7 @@ password: your-password  # 替换为RDS密码
 cd /root/traffic-prediction-system/grafana
 
 # 启动Grafana
-docker-compose up -d
+docker compose up -d
 
 # 查看容器状态
 docker ps | grep grafana
@@ -1717,7 +1734,7 @@ PREDICTION_INTERVAL=3600
 cd /root/traffic-prediction-system/docker
 
 # 启动所有服务
-docker-compose up -d
+docker compose up -d
 
 # 查看运行状态
 docker-compose ps
@@ -1764,7 +1781,7 @@ docker inspect traffic-simulator | grep Health
 
 | 命令 | 说明 |
 |------|------|
-| `docker-compose up -d` | 启动所有服务 |
+| `docker compose up -d` | 启动所有服务 |
 | `docker-compose down` | 停止并删除容器 |
 | `docker-compose logs -f` | 查看实时日志 |
 | `docker-compose restart` | 重启服务 |
