@@ -1,0 +1,47 @@
+# 智能交通流量预测分析系统 - 配置模板
+# 复制此文件为 settings.yaml 并替换占位符
+
+huawei_cloud:
+  region: "cn-north-4"  # 华北-北京四
+  project_id: "your-project-id"  # 替换为实际项目ID
+  ak: "your-ak"  # 替换为Access Key
+  sk: "your-sk"  # 替换为Secret Key
+
+dis:
+  stream_name: "traffic-flow-stream"
+  partition_count: 3
+  endpoint: "dis.cn-north-4.myhuaweicloud.com"
+
+rds:
+  host: "192.168.0.xxx"  # 替换为RDS内网IP
+  port: 3306
+  database: "traffic_monitor"
+  user: "root"
+  password: "your-password"  # 替换为实际密码
+
+dws:
+  host: "192.168.0.xxx"  # 替换为DWS内网IP
+  port: 8000
+  database: "traffic_analytics"
+  user: "dbadmin"
+  password: "your-password"  # 替换为实际密码
+
+prediction:
+  predictor_type: "statistical"  # prophet / random_forest / statistical
+  call_interval: 3600
+  threshold: 100
+
+# 路口配置
+intersections:
+  - intersection_id: "INT001"
+    intersection_name: "人民路口"
+    direction: "north_south"
+    lane_count: 4
+    road_type: "MAIN"
+    district: "中心区"
+  - intersection_id: "INT002"
+    intersection_name: "中山路口"
+    direction: "east_west"
+    lane_count: 3
+    road_type: "MAIN"
+    district: "中心区"

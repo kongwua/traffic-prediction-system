@@ -1,0 +1,18 @@
+apiVersion: 1
+
+datasources:
+  - name: Traffic RDS MySQL
+    type: mysql
+    access: proxy
+    uid: rds-mysql
+    url: ${RDS_HOST}:3306
+    user: root
+    jsonData:
+      database: traffic_monitor
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+    secureJsonData:
+      password: ${RDS_PASSWORD}
+    editable: true
+    isDefault: true
